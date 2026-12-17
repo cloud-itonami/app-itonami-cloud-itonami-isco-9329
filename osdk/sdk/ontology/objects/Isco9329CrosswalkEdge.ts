@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LabourPractice } from './LabourPractice.js';
+import type { Isco9329ConceptNode } from './Isco9329ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorSeal {
+export namespace Isco9329CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'integrityHash'
-    | 'recordsSealed'
-    | 'sealTimestamp'
-    | 'sealVersion'
-    | 'tamperDetected'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly practice: $SingleLinkAccessor<LabourPractice>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9329ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace GovernorSeal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace GovernorSeal {
     /**
      *   property status: active
      *
-     *   display name: 'IntegrityHash'
+     *   display name: 'MappingRelation'
      */
-    readonly integrityHash: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordsSealed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordsSealed: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SealTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sealTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SealVersion'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sealVersion: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TamperDetected'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tamperDetected: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GovernorSeal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorSeal, GovernorSeal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9329CrosswalkEdge, Isco9329CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorSeal.Props = keyof GovernorSeal.Props,
-  > = $Osdk.Instance<GovernorSeal, OPTIONS, K>;
+    K extends keyof Isco9329CrosswalkEdge.Props = keyof Isco9329CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9329CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorSeal.Props = keyof GovernorSeal.Props,
+    K extends keyof Isco9329CrosswalkEdge.Props = keyof Isco9329CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorSeal extends $ObjectTypeDefinition {
+export interface Isco9329CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorSeal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9329CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorSeal.ObjectSet;
-    props: GovernorSeal.Props;
-    linksType: GovernorSeal.Links;
-    strictProps: GovernorSeal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GovernorSeal';
-    description: 'An independent governor seal attesting to the integrity and auditability of a set of records within the practice.';
-    displayName: 'Governor Seal';
+    objectSet: Isco9329CrosswalkEdge.ObjectSet;
+    props: Isco9329CrosswalkEdge.Props;
+    linksType: Isco9329CrosswalkEdge.Links;
+    strictProps: Isco9329CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9329CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9329 concepts to external registries.';
+    displayName: 'ISCO-9329 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface GovernorSeal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      practice: $ObjectMetadata.Link<LabourPractice, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9329ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface GovernorSeal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface GovernorSeal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntegrityHash'
+       *   display name: 'MappingRelation'
        */
-      integrityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordsSealed'
+       *   display name: 'OntologyVerificationState'
        */
-      recordsSealed: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SealTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      sealTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SealVersion'
+       *   display name: 'TargetConceptCode'
        */
-      sealVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TamperDetected'
+       *   display name: 'TargetSchemeCode'
        */
-      tamperDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GovernorSeal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorSeal';
+    rid: 'ri.Isco9329CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorSeal = {
+export const Isco9329CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorSeal',
+  apiName: 'Isco9329CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorSeal',
+    rid: 'ri.Isco9329CrosswalkEdge',
   },
-} satisfies GovernorSeal & { internalDoNotUseMetadata: { rid: string } } as GovernorSeal;
+} satisfies Isco9329CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9329CrosswalkEdge;

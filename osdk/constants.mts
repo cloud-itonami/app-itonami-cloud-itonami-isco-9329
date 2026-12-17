@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-9329" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-932-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.manufacturinglaboursupport" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco9329" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco9329" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-9329 Manufacturing Labour Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An auditable ontology for an independent, self-employed manufacturing support labour practice covering work assignments, safety briefings, task handoffs, and incident reporting, governed by an indepen" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/manufacturing-labour-support-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-9329 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-9329: cloud-itonami-isco-9329" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco9329ToRepositoryAnchor",
+    "fromObject": "Isco9329SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco9329ToCanonicalParent",
+    "fromObject": "Isco9329SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-9329-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WorkAssignment": "entityId",
-  "SafetyBriefing": "entityId",
-  "TaskHandoff": "entityId",
-  "SafetyIncident": "entityId",
-  "LabourPractice": "entityId",
-  "GovernorSeal": "entityId"
+  "Isco9329SchemeEntry": "schemeEntryId",
+  "Isco9329ConceptNode": "conceptNodeId",
+  "Isco9329CrosswalkEdge": "crosswalkEdgeId",
+  "Isco9329Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-work-assignment": {
-    "objectType": "WorkAssignment",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco9329SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "acknowledge-safety-briefing": {
-    "objectType": "SafetyBriefing",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco9329ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-task-handoff": {
-    "objectType": "TaskHandoff",
-    "primaryKey": "entityId"
-  },
-  "report-safety-incident": {
-    "objectType": "SafetyIncident",
-    "primaryKey": "entityId"
-  },
-  "apply-governor-seal": {
-    "objectType": "GovernorSeal",
-    "primaryKey": "entityId"
-  },
-  "close-safety-incident": {
-    "objectType": "SafetyIncident",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco9329CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
